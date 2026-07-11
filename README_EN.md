@@ -60,7 +60,7 @@ boolean compute(float dt = 0);      // instant calculation. Accepts dt in second
 boolean getResult();                // instant calculation. Built-in timer for OS mode
 boolean getResultTimer();           // timer
 
-void setDirection(boolean dir);     // Regulatory direction (NORMAL, REVERSE)
+void setDirection(GR_dir dir);      // Regulatory direction (NORMAL, REVERSE)
 
 float input = 0;                    // signal from a sensor (for example, the temperature we adjust)
 float setpoint = 0;                 // The specified value that the regulator should maintain (temperature)
@@ -68,7 +68,7 @@ bool output = 0;                    // regulator output (0 or 1)
 
 float hysteresis = 0;               // windowwidth
 float k = 0;                        // speed gain (in silence). 0)
-int16_t dT = 1000;                  // Iteration time, MS (by silent second)
+uint16_t dT = 1000;                 // Iteration time, MS (by silent second)
 ```
 
 <a id="example"></a>
@@ -96,7 +96,7 @@ void setup() {
 
 // delay
 void loop() {
-  int temp;                 // For example, read the temperature sensor
+  int temp = 0;             // For example, read the temperature sensor
   regulator.input = temp;   // Notify the regulator of the current temperature
 
   // getResult returns the value to the control device
@@ -107,7 +107,7 @@ void loop() {
 /*
   // timer
   void loop() {
-  int temp;                 // For example, read the temperature sensor
+  int temp = 0;             // For example, read the temperature sensor
   regulator.input = temp;   // Notify the regulator of the current temperature
 
   // getResult returns the value to the control device
@@ -124,7 +124,7 @@ void loop() {
   static uint32_t myTimer = 0;
   if (millis() - myTimer > 2000) {    // your millimeter timer, 2 seconds.
     myTimer = millis();
-    int temp;                 // For example, read the temperature sensor
+    int temp = 0;             // For example, read the temperature sensor
     regulator.input = temp;   // Notify the regulator of the current temperature
 
     // getResult returns the value to the control device
